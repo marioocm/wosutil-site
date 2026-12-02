@@ -2,7 +2,7 @@ import { connectEvents, request, resume, runCommand, sendSuspend, setToken, star
 import { openDialog, showError } from './dialog'
 import { el } from './dom'
 import { initInstances } from './instances'
-import { appendLog, replaceLog, scrollLogToBottom } from './log'
+import { appendLog, initLog, replaceLog, scrollLogToBottom } from './log'
 import { confirmDiscardPreferences, initPreferences, showPreferences } from './preferences'
 import { initProfiles, refreshProfiles } from './profiles'
 import { setSnapshot } from './store'
@@ -64,6 +64,7 @@ function showSection(section: Section): void {
   if (section === 'preferences') showPreferences()
   if (section === 'log') scrollLogToBottom()
   if (location.hash !== `#${section}`) history.replaceState(null, '', `#${section}`)
+  document.querySelector<HTMLElement>('.app-main')?.setAttribute('data-section', section)
   document.querySelector<HTMLElement>('.app-main')?.scrollTo({ top: 0 })
   currentSection = section
   navActive = document.querySelector<HTMLAnchorElement>('[data-section][aria-current="page"]')
@@ -165,6 +166,7 @@ export function initApp(): void {
   initInstances()
   initProfiles()
   initPreferences()
+  initLog()
   showSection(readSection())
   setupNav()
 

@@ -28,7 +28,7 @@ export type Snapshot = {
   }
 }
 
-export type LogEntry = { seq: number; time: number; level: string; message: string }
+export type LogEntry = { seq: number; time: number; level: string; message: string; instance?: number | null }
 export type DialogPayload = { title: string; text: string }
 export type ActionResult = { ok: boolean; error?: string | null }
 
