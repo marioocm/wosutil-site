@@ -83,7 +83,10 @@ function setupNav(): void {
   reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   navActive = document.querySelector<HTMLAnchorElement>('[data-section][aria-current="page"]')
 
-  document.querySelectorAll<HTMLAnchorElement>('[data-section]').forEach((link) => {
+  // `showSection()` also puts `data-section` on `.app-main`, so scope the
+  // navigation handler to the nav links; otherwise its `preventDefault()`
+  // cancels the default action of every click inside the content (checkboxes).
+  nav?.querySelectorAll<HTMLAnchorElement>('a[data-section]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault()
       const section = link.dataset['section']
