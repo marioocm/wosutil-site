@@ -132,6 +132,33 @@ body {
   gap: 16px;
 }
 
+/* The log fills the window instead of leaving empty space under a fixed box. */
+.app-main[data-section='log'] {
+  overflow: hidden;
+}
+
+.app-main[data-section='log'] .app-content {
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.app-main[data-section='log'] #view-log {
+  min-height: 0;
+}
+
+.app-main[data-section='log'] #view-log > .app-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.app-main[data-section='log'] .app-log {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+}
+
 .app-stack {
   display: grid;
   gap: 16px;
@@ -486,6 +513,10 @@ body {
 .app-log-line {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.app-log-empty {
+  color: var(--ink-subtle);
 }
 
 .app-log-time {

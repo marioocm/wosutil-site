@@ -2,7 +2,7 @@ import { connectEvents, request, resume, runCommand, sendSuspend, setToken, star
 import { openDialog, showError } from './dialog'
 import { el } from './dom'
 import { initInstances } from './instances'
-import { appendLog, replaceLog, scrollLogToBottom } from './log'
+import { appendLog, initLog, replaceLog, scrollLogToBottom } from './log'
 import { confirmDiscardPreferences, initPreferences, showPreferences } from './preferences'
 import { initProfiles, refreshProfiles } from './profiles'
 import { setSnapshot } from './store'
@@ -64,6 +64,7 @@ function showSection(section: Section): void {
   if (section === 'preferences') showPreferences()
   if (section === 'log') scrollLogToBottom()
   if (location.hash !== `#${section}`) history.replaceState(null, '', `#${section}`)
+  document.querySelector<HTMLElement>('.app-main')?.setAttribute('data-section', section)
   document.querySelector<HTMLElement>('.app-main')?.scrollTo({ top: 0 })
   currentSection = section
   navActive = document.querySelector<HTMLAnchorElement>('[data-section][aria-current="page"]')
@@ -82,7 +83,10 @@ function setupNav(): void {
   reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   navActive = document.querySelector<HTMLAnchorElement>('[data-section][aria-current="page"]')
 
-  document.querySelectorAll<HTMLAnchorElement>('[data-section]').forEach((link) => {
+  // `showSection()` also puts `data-section` on `.app-main`, so scope the
+  // navigation handler to the nav links; otherwise its `preventDefault()`
+  // cancels the default action of every click inside the content (checkboxes).
+  nav?.querySelectorAll<HTMLAnchorElement>('a[data-section]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault()
       const section = link.dataset['section']
@@ -165,6 +169,7 @@ export function initApp(): void {
   initInstances()
   initProfiles()
   initPreferences()
+  initLog()
   showSection(readSection())
   setupNav()
 

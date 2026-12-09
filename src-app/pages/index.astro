@@ -201,6 +201,14 @@ import '../../src/styles/app.css'
         <section class="app-card" aria-labelledby="log-title">
           <div class="app-card-head">
             <h2 id="log-title" class="text-p1 font-medium tracking-[-0.01em]">Log</h2>
+            <div class="app-actions">
+              <label class="app-inline-field">
+                <span>Instance</span>
+                <select id="log-instance" class="app-select" aria-label="Log instance">
+                  <option value="all">All logs</option>
+                </select>
+              </label>
+            </div>
           </div>
           <div id="log" class="app-log" role="log" aria-live="polite"></div>
         </section>
