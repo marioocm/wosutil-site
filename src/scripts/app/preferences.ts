@@ -242,23 +242,18 @@ function renderAllianceShopItems(data: PreferencesPayload): void {
     image.loading = 'lazy'
     image.draggable = false
 
-    const name = document.createElement('span')
-    name.className = 'app-alliance-name'
-    name.textContent = template.label
-
     const toggle = createSegmentedToggle<string>({
       name: `alliance-shop-discount-${index}`,
       label: `${template.label} discount`,
       options: choices.map((value) => ({ value, label: labels[value] ?? value })),
       value: choice,
-      size: 'compact',
       className: 'app-alliance-toggle',
       onChange: (value) => {
         allianceDiscounts[template.name] = value
       },
     })
 
-    row.append(image, name, toggle.element)
+    row.append(image, toggle.element)
     container.append(row)
   })
 }

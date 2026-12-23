@@ -861,9 +861,9 @@ body {
 
 .app-alliance-row {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 22rem);
+  grid-template-columns: 64px minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   padding: 8px 2px;
   border-bottom: 1px solid var(--line);
 }
@@ -882,15 +882,13 @@ body {
   object-fit: contain;
 }
 
-.app-alliance-name {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-size: var(--text-p3);
-  color: var(--ink);
-}
-
 .app-alliance-toggle {
   width: 100%;
+}
+
+.app-alliance-toggle > label > span {
+  padding: 12px 16px;
+  font-size: var(--text-p2);
 }
 
 .app-alliance-list .app-empty {
