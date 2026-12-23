@@ -214,7 +214,6 @@ function renderAllianceShopItems(data: PreferencesPayload): void {
   const container = el('alliance-shop-items')
   container.replaceChildren()
   allianceDiscounts = {}
-  const choices = data.options.allianceShopDiscount
   const labels = data.labels.allianceShopDiscount
   const saved = data.preferences.alliance_shop_discounts ?? {}
   if (data.allianceShopTemplates.length === 0) {
@@ -226,8 +225,9 @@ function renderAllianceShopItems(data: PreferencesPayload): void {
   }
   const token = getToken()
   data.allianceShopTemplates.forEach((template, index) => {
+    const choices = template.options.length > 0 ? template.options : data.options.allianceShopDiscount
     const savedChoice = saved[template.name]
-    const choice = typeof savedChoice === 'string' && choices.includes(savedChoice) ? savedChoice : (choices[0] ?? 'all')
+    const choice = typeof savedChoice === 'string' && choices.includes(savedChoice) ? savedChoice : template.default
     allianceDiscounts[template.name] = choice
 
     const row = document.createElement('li')

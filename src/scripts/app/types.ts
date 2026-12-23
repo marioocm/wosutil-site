@@ -52,7 +52,7 @@ export type Preferences = {
 
 export type PathField = { key: string; label: string; kind: 'directory' | 'file' }
 
-export type AllianceShopTemplate = { name: string; label: string }
+export type AllianceShopTemplate = { name: string; label: string; options: string[]; default: string }
 
 export type PreferencesPayload = {
   preferences: Preferences
