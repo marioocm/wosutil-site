@@ -133,27 +133,32 @@ body {
 }
 
 /* The log fills the window instead of leaving empty space under a fixed box. */
-.app-main[data-section='log'] {
+.app-main[data-section='log'],
+.app-main[data-section='profiles'] {
   overflow: hidden;
 }
 
-.app-main[data-section='log'] .app-content {
+.app-main[data-section='log'] .app-content,
+.app-main[data-section='profiles'] .app-content {
   height: 100%;
   grid-template-rows: minmax(0, 1fr);
 }
 
-.app-main[data-section='log'] #view-log {
+.app-main[data-section='log'] #view-log,
+.app-main[data-section='profiles'] #view-profiles {
   min-height: 0;
 }
 
-.app-main[data-section='log'] #view-log > .app-card {
+.app-main[data-section='log'] #view-log > .app-card,
+.app-main[data-section='profiles'] #view-profiles > .app-card {
   display: flex;
   flex-direction: column;
   min-height: 0;
   height: 100%;
 }
 
-.app-main[data-section='log'] .app-log {
+.app-main[data-section='log'] .app-log,
+.app-main[data-section='profiles'] .app-check-list {
   flex: 1 1 auto;
   min-height: 0;
   max-height: none;
