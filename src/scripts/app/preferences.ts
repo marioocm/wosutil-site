@@ -1,4 +1,5 @@
-import { request, runCommand } from './api'
+import { createSegmentedToggle } from '../../components/segmented-toggle'
+import { getToken, request, runCommand } from './api'
 import { openDialog, showError } from './dialog'
 import { el } from './dom'
 import { getSnapshot, subscribe } from './store'
@@ -7,6 +8,7 @@ import type { PathField, PreferencesPayload } from './types'
 let payload: PreferencesPayload | null = null
 let pathsDraft: Record<string, Record<string, string>> = {}
 let taskOrder: string[] = []
+let allianceDiscounts: Record<string, string> = {}
 let killSet = false
 let bearCallSet = false
 let loaded = false
@@ -208,6 +210,54 @@ function selectedMarch(containerId: string, fallback: number): number {
   return Number.isFinite(value) ? value : fallback
 }
 
+function renderAllianceShopItems(data: PreferencesPayload): void {
+  const container = el('alliance-shop-items')
+  container.replaceChildren()
+  allianceDiscounts = {}
+  const labels = data.labels.allianceShopDiscount
+  const saved = data.preferences.alliance_shop_discounts ?? {}
+  if (data.allianceShopTemplates.length === 0) {
+    const empty = document.createElement('li')
+    empty.className = 'app-empty'
+    empty.textContent = 'No Alliance Shop templates captured yet.'
+    container.append(empty)
+    return
+  }
+  const token = getToken()
+  data.allianceShopTemplates.forEach((template, index) => {
+    const choices = template.options.length > 0 ? template.options : data.options.allianceShopDiscount
+    const savedChoice = saved[template.name]
+    const choice = typeof savedChoice === 'string' && choices.includes(savedChoice) ? savedChoice : template.default
+    allianceDiscounts[template.name] = choice
+
+    const row = document.createElement('li')
+    row.className = 'app-alliance-row'
+
+    const image = document.createElement('img')
+    image.className = 'app-alliance-thumb'
+    image.src = `/api/alliance-shop/template?name=${encodeURIComponent(template.name)}&t=${encodeURIComponent(token)}`
+    image.alt = template.label
+    image.width = 64
+    image.height = 64
+    image.loading = 'lazy'
+    image.draggable = false
+
+    const toggle = createSegmentedToggle<string>({
+      name: `alliance-shop-discount-${index}`,
+      label: `${template.label} discount`,
+      options: choices.map((value) => ({ value, label: labels[value] ?? value })),
+      value: choice,
+      className: 'app-alliance-toggle',
+      onChange: (value) => {
+        allianceDiscounts[template.name] = value
+      },
+    })
+
+    row.append(image, toggle.element)
+    container.append(row)
+  })
+}
+
 function selectedBearMarches(): number[] {
   return Array.from(document.querySelectorAll<HTMLInputElement>('#bear-marches .app-march-picker input:checked')).map((input) => Number(input.value) || 0)
 }
@@ -226,6 +276,7 @@ function collectValues(): Record<string, unknown> {
     gather_resource: el<HTMLSelectElement>('gather').value,
     intel_mode: el<HTMLSelectElement>('intel').value,
     mystery_shop_level: el<HTMLSelectElement>('mystery-shop').value,
+    alliance_shop_discounts: { ...allianceDiscounts },
     debug_mode: el<HTMLInputElement>('debug-mode').checked,
     remember_schedule: el<HTMLInputElement>('remember-schedule').checked,
     start_minimized: el<HTMLInputElement>('start-minimized').checked,
@@ -258,6 +309,7 @@ function buildForm(): void {
   renderActiveEmulator(data)
   renderPathEmulators(data)
   renderPriorityList()
+  renderAllianceShopItems(data)
   baseline = JSON.stringify(collectValues())
 }
 
