@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Project
-Static website for WoS Util (Whiteout Survival utility): a rally countdown and a battle simulator. Open source (MIT), hosted on **Cloudflare Pages** at `wosutil.tech`; the reports API lives at `api.wosutil.tech`. Stack: Astro 7 (static output) + TypeScript 7 + Tailwind CSS v4, Vitest 5. Package manager: pnpm 10; CI uses Node 24.
+Static website for WoS Util (Whiteout Survival utility): a rally countdown and a battle simulator. Open source (MIT), hosted on **Cloudflare Pages** at `wosutil.tech`; the reports API lives at `api.wosutil.tech`. Stack: Astro 7 (static output) + TypeScript 7 + Tailwind CSS v4, Vitest 5. Package manager: pnpm 10.27 (`packageManager` field); CI and local development use Node 26 LTS (`.node-version`).
 
 ## Structure
 - `astro.config.ts` — static Astro config: fixed `https://wosutil.tech` site URL, sitemap, prefetch, the Tailwind Vite plugin and the dev-only trailing-slash relaxation.
@@ -79,6 +79,6 @@ Conventional Commits: `<type>(<scope optional>): <short description in imperativ
 5. Merge via squash, then delete the remote and local branches.
 
 ### CI
-`ci.yml` runs typecheck, tests and build on every push/PR. Ensure checks pass before pushing; never merge a PR with failing checks.
+`.github/workflows/ci.yml` runs typecheck, tests and builds on `main` pushes and PRs (with concurrency cancellation for stale runs); deployment is manual with `pnpm deploy:pages`. Ensure checks pass before pushing; never merge a PR with failing checks.
 
 Keep this file updated when the structure, commands or conventions change.
